@@ -1,5 +1,5 @@
 import { ParticleBackground } from "@/components/ParticleBackground";
-import { DestinationCard } from "@/components/DestinationCard";
+import { DestinationCard } from "@/components/ui/DestinationCard";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
