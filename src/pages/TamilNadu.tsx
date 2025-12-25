@@ -1,294 +1,267 @@
-import { Layout } from "@/components/layout/Layout";
-import { StatCard } from "@/components/ui/StatCard";
-import { DestinationCard } from "@/components/ui/DestinationCard";
-import { MapPin, Star, Clock, Landmark, Music, Mountain } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-
-const destinations = [
-  {
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600",
-    title: "Ooty",
-    location: "Tamil Nadu",
-    description: "Escape to the serene hill station of Ooty with its tea gardens, misty mountains, and colonial charm for a tranquil mountain retreat.",
-    duration: "2-3 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1621621069192-c1ac08ec4d8b?w=600",
-    title: "Mahabalipuram",
-    location: "Tamil Nadu",
-    description: "Discover ancient rock-cut temples and sculptures while enjoying peaceful beachside walks at this UNESCO World Heritage site.",
-    duration: "1 Day",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
-    title: "Kodaikanal",
-    location: "Tamil Nadu",
-    description: "The 'Princess of Hill Stations' offers misty lakes, pine forests, and cozy another perfect for quiet couples getaways.",
-    duration: "2-3 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600",
-    title: "Kanyakumari",
-    location: "Tamil Nadu",
-    description: "Experience the magical convergence of three seas at India's southernmost tip, a spiritual haven for soul-seekers.",
-    duration: "1-2 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1590579491624-f98f36d4c763?w=600",
-    title: "Yercaud",
-    location: "Tamil Nadu",
-    description: "A lesser-known gem in the Shevaroy Hills, perfect for those seeking solitude amid coffee plantations and serene lakes.",
-    duration: "1-2 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=600",
-    title: "Thanjavur",
-    location: "Tamil Nadu",
-    description: "Immerse yourself in the heart of Chola heritage with majestic Brihadeeswara Temple, classical music, and traditional art forms.",
-    duration: "1-2 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=600",
-    title: "Madurai",
-    location: "Tamil Nadu",
-    description: "Discover the divine energy of Meenakshi Temple and immerse in the vibrant temple city culture and traditions.",
-    duration: "1-2 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600",
-    title: "Rameswaram",
-    location: "Tamil Nadu",
-    description: "Walk along calm sacred island beaches with pristine beaches and ancient temples offering deep meditative experiences.",
-    duration: "1-2 Days",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600",
-    title: "Pondicherry",
-    location: "Tamil Nadu",
-    description: "Experience French colonial charm mixed with spiritual ashrams in Australia-styled cafes and peaceful beaches.",
-    duration: "2-3 Days",
-  },
-];
-
-const features = [
-  {
-    icon: <Landmark className="h-8 w-8" />,
-    title: "Dravidian Architecture",
-    description: "Marvel at towering gopurams and intricate stone carvings that have stood for millennia.",
-  },
-  {
-    icon: <Music className="h-8 w-8" />,
-    title: "Classical Arts Heritage",
-    description: "Experience Bharatanatyam, Carnatic music, and traditional performances to the temple.",
-  },
-  {
-    icon: <Mountain className="h-8 w-8" />,
-    title: "Diverse Landscapes",
-    description: "From misty hill stations to golden beaches, nature's canvas in serene hues.",
-  },
-];
+import { ParticleBackground } from "@/components/ParticleBackground";
+import { DestinationCard } from "@/components/DestinationCard";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, Calendar, Star, Users, Globe, Award, Sparkles } from "lucide-react";
+import { tamilNaduDestinations } from "@/data/destinations";
+import { useEffect, useState } from "react";
 
 const TamilNadu = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   return (
-    <Layout>
+    <div className="min-h-screen bg-black text-white relative pt-16 overflow-hidden">
+      {/* Cinematic Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-black" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.3),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(147,51,234,0.2),transparent_50%)]" />
+
+      <ParticleBackground theme="forest" />
+
+      {/* Floating Elements */}
+      <div className="absolute top-20 left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-xl animate-float" />
+      <div
+        className="absolute top-40 right-20 w-24 h-24 bg-blue-500/10 rounded-full blur-xl animate-float"
+        style={{ animationDelay: "2s" }}
+      />
+      <div
+        className="absolute bottom-40 left-1/4 w-40 h-40 bg-green-500/10 rounded-full blur-xl animate-float"
+        style={{ animationDelay: "4s" }}
+      />
+
       {/* Hero Section with Glassmorphism */}
-      <section className="relative min-h-[70vh] bg-gradient-tamil-nadu overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-500/20 via-transparent to-transparent" />
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-violet-600/10 blur-[100px] rounded-full" />
-        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-indigo-600/10 blur-[80px] rounded-full" />
-        
-        <div className="container relative z-10 flex flex-col items-center justify-center py-20">
-          {/* Glass Card Container */}
-          <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-10 md:p-14 text-center shadow-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/20 px-5 py-2">
-              <Landmark className="h-4 w-4 text-violet-400" />
-              <span className="text-sm font-medium text-violet-300">Tamil Nadu Heritage</span>
+      <section className="relative section-padding parallax-container">
+        <div className="max-w-7xl mx-auto">
+          {/* Glass Hero Panel */}
+          <div
+            className={`glass-hero rounded-3xl p-12 md:p-16 text-center transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+          >
+            <div className="mb-8">
+              <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-purple-500/20 to-blue-500/20 backdrop-blur-md text-white border-white/30 text-lg">
+                <MapPin className="w-5 h-5 mr-3" />
+                Tamil Nadu Heritage
+              </Badge>
             </div>
 
-            <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-              <span className="text-white">Tamil Nadu's</span>
-              <br />
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">Timeless Majesty</span>
+            <h1 className="text-6xl md:text-8xl font-cinematic text-white mb-8 leading-none">
+              Tamil Nadu's
+              <span className="block text-gradient-premium bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-gradient-flow bg-[length:200%_200%]">
+                Timeless Majesty
+              </span>
             </h1>
 
-            <p className="mb-10 max-w-xl mx-auto text-gray-400 leading-relaxed">
-              Journey through ancient temples, misty hill stations, and vibrant cultural heritage where every stone tells a story and every landscape heals the soul.
+            <p className="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto mb-12 leading-relaxed font-luxury">
+              Journey through ancient temples, misty hill stations, and vibrant cultural heritage where every stone
+              tells a story and every landscape heals the soul.
             </p>
 
-            {/* Stats Row */}
-            <div className="flex flex-wrap justify-center gap-4">
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm px-5 py-3">
-                <Star className="h-5 w-5 text-violet-400" />
-                <div className="text-left">
-                  <p className="text-xl font-bold text-white">9+</p>
-                  <p className="text-xs text-gray-400">Sacred Destinations</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm px-5 py-3">
-                <Clock className="h-5 w-5 text-violet-400" />
-                <div className="text-left">
-                  <p className="text-xl font-bold text-white">2000+</p>
-                  <p className="text-xs text-gray-400">Years of Heritage</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm px-5 py-3">
-                <Star className="h-5 w-5 text-violet-400" />
-                <div className="text-left">
-                  <p className="text-xl font-bold text-white">100%</p>
-                  <p className="text-xs text-gray-400">Cultural Immersion</p>
-                </div>
-              </div>
+            {/* Floating Stats */}
+            <div className="flex flex-col sm:flex-row justify-center gap-8 sm:gap-16">
+              {[
+                { number: "9+", label: "Sacred Destinations", icon: Award },
+                { number: "2000+", label: "Years of Heritage", icon: Globe },
+                { number: "100%", label: "Cultural Immersion", icon: Star },
+              ].map((stat, index) => {
+                const Icon = stat.icon;
+                return (
+                  <div
+                    key={index}
+                    className={`glass-premium rounded-2xl p-6 hover-glow transform transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}
+                    style={{ transitionDelay: `${index * 200}ms` }}
+                  >
+                    <Icon className="w-8 h-8 text-purple-400 mx-auto mb-3" />
+                    <div className="text-3xl font-bold text-white mb-2">{stat.number}</div>
+                    <div className="text-white/70 text-sm font-medium">{stat.label}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Cultural DNA Section */}
-      <section className="bg-[#0c0e1a] py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-white">
-              ✨ <span className="text-white">Tamil Nadu's</span>{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">Cultural DNA</span>
+      {/* Cultural Essence Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div
+            className={`glass-premium rounded-3xl p-12 transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+            style={{ transitionDelay: "400ms" }}
+          >
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-cinematic text-white mb-6 flex items-center justify-center gap-4">
+                <Sparkles className="w-10 h-10 text-purple-400" />
+                Tamil Nadu's Cultural DNA
+              </h2>
+              <p className="text-xl text-white/80 max-w-3xl mx-auto font-luxury">
+                Discover the essence that makes Tamil Nadu a spiritual and cultural powerhouse
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: "🏛️",
+                  title: "Dravidian Architecture",
+                  description: "Marvel at towering gopurams and intricate stone carvings that have stood for millennia",
+                  gradient: "from-purple-500/20 to-blue-500/20",
+                },
+                {
+                  icon: "🎭",
+                  title: "Classical Arts Heritage",
+                  description:
+                    "Experience Bharatanatyam, Carnatic music, and traditional performances in their birthplace",
+                  gradient: "from-pink-500/20 to-purple-500/20",
+                },
+                {
+                  icon: "🌿",
+                  title: "Diverse Landscapes",
+                  description: "From misty hill stations to pristine beaches, nature's therapy for every emotion",
+                  gradient: "from-green-500/20 to-blue-500/20",
+                },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className={`glass rounded-2xl p-8 text-center hover-lift transform transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+                  style={{ transitionDelay: `${600 + index * 150}ms` }}
+                >
+                  <div className="text-5xl mb-6">{item.icon}</div>
+                  <h3 className="text-xl font-bold text-white mb-4">{item.title}</h3>
+                  <p className="text-white/70 leading-relaxed font-luxury">{item.description}</p>
+                  <div className={`mt-6 h-1 w-full bg-gradient-to-r ${item.gradient} rounded-full`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Destinations Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2
+              className={`text-5xl md:text-6xl font-cinematic text-white mb-8 transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+              style={{ transitionDelay: "800ms" }}
+            >
+              Sacred
+              <span className="text-gradient-luxury bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                {" "}
+                Emotional Journeys
+              </span>
             </h2>
-            <p className="text-gray-400">
-              Discover the essence that makes Tamil Nadu a spiritual and cultural powerhouse
+            <p
+              className={`text-xl text-white/80 max-w-4xl mx-auto font-luxury transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+              style={{ transitionDelay: "1000ms" }}
+            >
+              Each destination in Tamil Nadu offers a unique emotional experience, from peaceful hill retreats to
+              spiritually enriching temple towns that awaken your inner self.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
-            {features.map((feature, index) => (
-              <div 
-                key={index}
-                className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg p-8 text-center transition-all duration-300 hover:bg-white/10 hover:border-violet-500/30"
-              >
-                <div className="mb-4 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 p-4 text-violet-400">
-                  {feature.icon}
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-white">{feature.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{feature.description}</p>
+          {/* Destinations Grid - Keep Original Cards */}
+          <div
+            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+            style={{ transitionDelay: "1200ms" }}
+          >
+            {tamilNaduDestinations.map((destination, index) => (
+              <div key={index}>
+                <DestinationCard {...destination} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Destinations Grid */}
-      <section className="bg-gradient-tamil-nadu py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              <span className="text-white">Sacred</span>{" "}
-              <span className="bg-gradient-to-r from-orange-400 to-pink-400 bg-clip-text text-transparent">Emotional Journeys</span>
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Each destination in Tamil Nadu offers a unique emotional experience, from peaceful hill retreats to spiritually enriching temple towns that awaken your inner self.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {destinations.map((destination, index) => (
-              <DestinationCard key={index} {...destination} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="bg-[#0c0e1a] py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              <span className="text-white">Explore Tamil Nadu</span>{" "}
-              <span className="bg-gradient-to-r from-orange-400 to-pink-400 bg-clip-text text-transparent">on Map</span>
-            </h2>
-            <p className="text-gray-400">
-              Navigate through temples, hill stations, beaches, and cultural sites across the land of ancient wisdom
-            </p>
-          </div>
-
-          <div className="mx-auto max-w-4xl rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg p-6">
-            <div className="mb-4 flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-gray-400" />
-              <span className="text-sm text-gray-400">Explore Tamil Nadu on Map</span>
+      {/* Interactive Map Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div
+            className={`glass-premium rounded-3xl p-12 transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+            style={{ transitionDelay: "1600ms" }}
+          >
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-cinematic text-white mb-6">
+                Explore Tamil Nadu
+                <span className="text-gradient-cinematic bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
+                  {" "}
+                  on Map
+                </span>
+              </h2>
+              <p className="text-xl text-white/80 font-luxury">
+                Navigate through temples, hill stations, beaches, and cultural sites across the land of ancient wisdom
+              </p>
             </div>
-            <div className="flex gap-2">
-              <Input 
-                placeholder="Search for places in Tamil Nadu... (e.g., temples, beaches, hill stations)" 
-                className="flex-1 bg-white/5 border-white/10 text-white placeholder:text-gray-500" 
+
+            <div className="glass rounded-2xl p-2 shadow-luxury">
+              <GoogleMapEmbed
+                region="Tamil Nadu"
+                embedUrl="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d72624.2633302847!2d79.82120989246204!3d11.936286365839566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1756863984310!5m2!1sen!2sin"
+                searchBounds={{ lat: 11.1271, lng: 78.6569, radius: 50000 }}
               />
-              <Button className="bg-violet-600 hover:bg-violet-700 text-white">
-                <MapPin className="h-4 w-4 mr-2" />
-                Search
-              </Button>
-            </div>
-            <div className="mt-4 h-64 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-500">
-              Interactive Map Placeholder
             </div>
           </div>
         </div>
       </section>
 
-      {/* Travel Mastery Section */}
-      <section className="bg-[#12152a] py-16">
-        <div className="container">
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">Tamil Nadu Travel Mastery</h2>
-          
-          <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
-            <div>
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white">
-                📅 Perfect Timing
-              </h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 p-4">
-                  <div>
-                    <p className="font-medium text-white">Hill Stations</p>
-                    <p className="text-sm text-gray-400">Cool weather for all outdoor activities</p>
-                  </div>
-                  <span className="rounded-full bg-violet-500/20 border border-violet-500/30 px-3 py-1 text-xs font-medium text-violet-400">Apr-Oct</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 p-4">
-                  <div>
-                    <p className="font-medium text-white">Coastal Areas</p>
-                    <p className="text-sm text-gray-400">Golden beaches, gentle waves</p>
-                  </div>
-                  <span className="rounded-full bg-cyan-500/20 border border-cyan-500/30 px-3 py-1 text-xs font-medium text-cyan-400">Oct-Mar</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 p-4">
-                  <div>
-                    <p className="font-medium text-white">Temple Towns</p>
-                    <p className="text-sm text-gray-400">Colorful festivals, spiritual vibes</p>
-                  </div>
-                  <span className="rounded-full bg-orange-500/20 border border-orange-500/30 px-3 py-1 text-xs font-medium text-orange-400">Oct-Feb</span>
+      {/* Travel Insights Section */}
+      <section className="section-padding-xs relative">
+        <div className="max-w-6xl mx-auto">
+          <div
+            className={`glass-hero rounded-3xl p-12 bg-gradient-to-br from-purple-600/30 to-blue-600/30 transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}`}
+            style={{ transitionDelay: "1800ms" }}
+          >
+            <h2 className="text-4xl font-cinematic text-white mb-12 text-center">Tamil Nadu Travel Mastery</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              <div className="space-y-6">
+                <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
+                  <Calendar className="w-6 h-6 mr-3 text-purple-400" />
+                  Perfect Timing
+                </h3>
+                <div className="space-y-4">
+                  {[
+                    { period: "Hill Stations", time: "April-June", desc: "Cool mountain air, perfect for meditation" },
+                    { period: "Coastal Areas", time: "November-March", desc: "Golden beaches, gentle waves" },
+                    { period: "Temple Towns", time: "October-February", desc: "Comfortable spiritual exploration" },
+                  ].map((item, index) => (
+                    <div key={index} className="glass rounded-xl p-4 hover-glow">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-semibold text-white">{item.period}</span>
+                        <Badge className="bg-purple-500/20 text-purple-300 border-purple-400/30">{item.time}</Badge>
+                      </div>
+                      <p className="text-white/70 text-sm font-luxury">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
 
-            <div>
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white">
-                ⭐ Cultural Wisdom
-              </h3>
-              <div className="space-y-3">
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-                  <p className="font-medium text-white">Temple Etiquette</p>
-                  <p className="text-sm text-gray-400">Remove shoes, dress modestly, photography rules vary</p>
-                </div>
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-                  <p className="font-medium text-white">Local Connection</p>
-                  <p className="text-sm text-gray-400">Learn basic Tamil greetings for authentic interactions</p>
-                </div>
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-                  <p className="font-medium text-white">Spiritual Timing</p>
-                  <p className="text-sm text-gray-400">Early morning temple visits offering pure spiritual experience</p>
+              <div className="space-y-6">
+                <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
+                  <Star className="w-6 h-6 mr-3 text-blue-400" />
+                  Cultural Wisdom
+                </h3>
+                <div className="space-y-4">
+                  {[
+                    { tip: "Temple Etiquette", desc: "Remove shoes, dress modestly, photography rules vary" },
+                    { tip: "Local Connection", desc: "Learn basic Tamil greetings for authentic interactions" },
+                    { tip: "Spiritual Timing", desc: "Early morning temple visits offer peaceful experiences" },
+                  ].map((item, index) => (
+                    <div key={index} className="glass rounded-xl p-4 hover-glow">
+                      <div className="font-semibold text-white mb-2">{item.tip}</div>
+                      <p className="text-white/70 text-sm font-luxury">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </Layout>
+    </div>
   );
 };
 
