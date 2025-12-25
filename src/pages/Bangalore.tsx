@@ -1,252 +1,225 @@
-import { Layout } from "@/components/layout/Layout";
-import { StatCard } from "@/components/ui/StatCard";
-import { DestinationCard } from "@/components/ui/DestinationCard";
-import { FeatureCard } from "@/components/ui/FeatureCard";
-import { MapPin, Cpu, TreeDeciduous, Sparkles, Building2, Star, Thermometer, Trees } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-
-const destinations = [
-  {
-    image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=600",
-    title: "Lalbagh Botanical Garden",
-    location: "Bangalore",
-    description: "Find tranquility in this 240-acre botanical paradise with over 1,800 species of flora, perfect for morning meditation walks.",
-    duration: "3-4 hrs",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
-    title: "Nandi Hills",
-    location: "Near Bangalore",
-    description: "Watch breathtaking sunrise from this ancient fort, just 60km from Bangalore - perfect for weekend escapes and cycling.",
-    duration: "Half Day",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600",
-    title: "Cubbon Park",
-    location: "Bangalore",
-    description: "Escape city stress in this 300-acre urban oasis in the heart of the city, with jogging paths and peaceful spots.",
-    duration: "2-3 hrs",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600",
-    title: "UB City Mall",
-    location: "Bangalore",
-    description: "Indulge in luxury shopping and fine dining in India's most premium mall, perfect for treating yourself and boosting confidence.",
-    duration: "4-5 hrs",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600",
-    title: "Bangalore Palace",
-    location: "Bangalore",
-    description: "Step into royal grandeur of the Tudor-style palace, inspiring awe with its architecture and stories of the Mysore royals.",
-    duration: "2-3 hrs",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1575936123452-b67c3203c357?w=600",
-    title: "Innovative Film City",
-    location: "Near Bangalore",
-    description: "Experience Bollywood magic and ride coasters at this sprawling theme park, perfect for letting loose and feeling like a kid.",
-    duration: "Full Day",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600",
-    title: "Chikballapur",
-    location: "Near Bangalore",
-    description: "Explore ancient hilltop temples and caves in rolling countryside, perfect for those seeking peaceful spiritual experiences.",
-    duration: "Full Day",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600",
-    title: "Wonderla",
-    location: "Near Bangalore",
-    description: "Feel your adrenaline pumping at one of India's best amusement parks with world-class rides and water attractions.",
-    duration: "Full Day",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600",
-    title: "Bannerghatta National Park",
-    location: "Near Bangalore",
-    description: "Connect with nature through wildlife safaris and zoo experiences to get the feel of nature with forest retreats.",
-    duration: "Half Day",
-  },
-];
-
-const features = [
-  {
-    icon: <TreeDeciduous className="h-6 w-6" />,
-    title: "Climate Therapy",
-    description: "Year-round pleasant weather that naturally elevates mood and inspires outdoor exploration.",
-  },
-  {
-    icon: <Trees className="h-6 w-6" />,
-    title: "Urban Forest Healing",
-    description: "Countless parks and green corridors providing respite from the bustling city.",
-  },
-  {
-    icon: <Sparkles className="h-6 w-6" />,
-    title: "Innovation Energy",
-    description: "Dynamic startup ecosystem and tech culture that inspire creativity and personal growth.",
-  },
-];
+import { ParticleBackground } from "@/components/ParticleBackground";
+import { DestinationCard } from "@/components/DestinationCard";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, Calendar, Star, Zap, TreePine, Cpu, Sparkles } from "lucide-react";
+import { bangaloreDestinations } from "@/data/destinations";
+import { useEffect, useState } from "react";
 
 const Bangalore = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   return (
-    <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] bg-gradient-bangalore overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent" />
-        
-        <div className="container relative z-10 flex flex-col items-center justify-center py-24 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-2">
-            <Cpu className="h-4 w-4 text-amber-400" />
-            <span className="text-sm text-amber-300">Silicon Valley of India</span>
-          </div>
+    <div className="min-h-screen bg-black text-white relative pt-16 overflow-hidden">
+      {/* Cinematic Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-orange-900/30 via-amber-900/20 to-black" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_20%,rgba(251,146,60,0.3),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_80%,rgba(245,158,11,0.2),transparent_50%)]" />
 
-          <h1 className="mb-6 text-5xl font-bold leading-tight md:text-6xl">
-            <span className="text-foreground">Bangalore's</span>
-            <br />
-            <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Innovation Oasis</span>
-          </h1>
+      <ParticleBackground theme="sunset" />
 
-          <p className="mb-8 max-w-2xl text-muted-foreground">
-            Experience Bangalore's perfect fusion of cutting-edge innovation and natural tranquility, where technology meets serenity in India's most liveable Garden City.
-          </p>
+      {/* Floating Elements */}
+      <div className="absolute top-24 left-20 w-30 h-30 bg-orange-500/10 rounded-full blur-xl animate-float" />
+      <div className="absolute top-48 right-16 w-28 h-28 bg-amber-500/10 rounded-full blur-xl animate-float" style={{ animationDelay: '2s' }} />
+      <div className="absolute bottom-40 left-1/3 w-34 h-34 bg-yellow-500/10 rounded-full blur-xl animate-float" style={{ animationDelay: '4s' }} />
 
-          <div className="flex gap-4">
-            <StatCard icon={<Building2 className="h-5 w-5" />} value="9+" label="Urban Sanctuaries" />
-            <StatCard icon={<Thermometer className="h-5 w-5" />} value="20°C" label="Perfect Climate" />
-            <StatCard icon={<Trees className="h-5 w-5" />} value="1000+" label="Green Spaces" />
-          </div>
-        </div>
-      </section>
+      {/* Hero Section with Glassmorphism */}
+      <section className="relative section-padding parallax-container">
+        <div className="max-w-7xl mx-auto">
+          {/* Glass Hero Panel */}
+          <div className={`glass-hero rounded-3xl p-12 md:p-16 text-center transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}>
+            <div className="mb-8">
+              <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-orange-500/20 to-amber-500/20 backdrop-blur-md text-white border-white/30 text-lg">
+                <Cpu className="w-5 h-5 mr-3" />
+                Silicon Valley of India
+              </Badge>
+            </div>
 
-      {/* Innovation Section */}
-      <section className="bg-background py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              ✨ Where Innovation Meets Tranquility
-            </h2>
-            <p className="text-muted-foreground">
-              Discover how Bangalore uniquely balances technological advancement with natural healing
+            <h1 className="text-6xl md:text-8xl font-cinematic text-white mb-8 leading-none">
+              Bangalore's
+              <span className="block text-gradient-cinematic bg-gradient-to-r from-orange-400 via-amber-400 to-yellow-400 bg-clip-text text-transparent animate-gradient-flow bg-[length:200%_200%]">
+                Innovation Oasis
+              </span>
+            </h1>
+
+            <p className="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto mb-12 leading-relaxed font-luxury">
+              Experience Bangalore's perfect fusion of cutting-edge innovation and natural tranquility,
+              where technology meets serenity in India's most liveable Garden City.
             </p>
-          </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {features.map((feature, index) => (
-              <FeatureCard key={index} {...feature} />
-            ))}
+            {/* Floating Stats */}
+            <div className="flex flex-col sm:flex-row justify-center gap-8 sm:gap-16">
+              {[
+                { number: "9+", label: "Urban Sanctuaries", icon: TreePine },
+                { number: "20°C", label: "Perfect Climate", icon: Star },
+                { number: "1000+", label: "Green Spaces", icon: Zap }
+              ].map((stat, index) => {
+                const Icon = stat.icon;
+                return (
+                  <div key={index} className={`glass-premium rounded-2xl p-6 hover-glow transform transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`} style={{ transitionDelay: `${index * 200}ms` }}>
+                    <Icon className="w-8 h-8 text-orange-400 mx-auto mb-3" />
+                    <div className="text-3xl font-bold text-white mb-2">{stat.number}</div>
+                    <div className="text-white/70 text-sm font-medium">{stat.label}</div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Destinations Grid */}
-      <section className="bg-gradient-bangalore py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              Bangalore's <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Tech-Nature Fusion</span>
+      {/* Innovation Meets Nature Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div className={`glass-premium rounded-3xl p-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '400ms' }}>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-cinematic text-white mb-6 flex items-center justify-center gap-4">
+                <Sparkles className="w-10 h-10 text-orange-400" />
+                Where Innovation Meets Tranquility
+              </h2>
+              <p className="text-xl text-white/80 max-w-3xl mx-auto font-luxury">
+                Discover how Bangalore uniquely balances technological advancement with natural healing
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: "🌡️",
+                  title: "Climate Therapy",
+                  description: "Year-round pleasant weather that naturally elevates mood and reduces stress levels",
+                  gradient: "from-orange-500/20 to-yellow-500/20"
+                },
+                {
+                  icon: "🌳",
+                  title: "Urban Forest Healing",
+                  description: "Countless parks and green corridors providing oxygen therapy within the bustling city",
+                  gradient: "from-green-500/20 to-emerald-500/20"
+                },
+                {
+                  icon: "🚀",
+                  title: "Innovation Energy",
+                  description: "Dynamic startup ecosystem and tech culture that inspires creativity and personal growth",
+                  gradient: "from-blue-500/20 to-purple-500/20"
+                }
+              ].map((item, index) => (
+                <div key={index} className={`glass rounded-2xl p-8 text-center hover-lift transform transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: `${600 + index * 150}ms` }}>
+                  <div className="text-5xl mb-6">{item.icon}</div>
+                  <h3 className="text-xl font-bold text-white mb-4">{item.title}</h3>
+                  <p className="text-white/70 leading-relaxed font-luxury">{item.description}</p>
+                  <div className={`mt-6 h-1 w-full bg-gradient-to-r ${item.gradient} rounded-full`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Destinations Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className={`text-5xl md:text-6xl font-cinematic text-white mb-8 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '800ms' }}>
+              Bangalore's
+              <span className="text-gradient-luxury bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent"> Tech-Nature Fusion</span>
             </h2>
-            <p className="text-muted-foreground">
+            <p className={`text-xl text-white/80 max-w-4xl mx-auto font-luxury transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '1000ms' }}>
               From serene botanical gardens to vibrant innovation hubs, Bangalore offers diverse experiences for every emotional need in the modern world.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {destinations.map((destination, index) => (
-              <DestinationCard key={index} {...destination} />
+          {/* Destinations Grid - Keep Original Cards */}
+          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '1200ms' }}>
+            {bangaloreDestinations.map((destination, index) => (
+              <div key={index}>
+                <DestinationCard {...destination} />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="bg-secondary/30 py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              Navigate Bangalore's <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Innovation Map</span>
-            </h2>
-            <p className="text-muted-foreground">
-              Find parks, tech hubs, cafes, and urban attractions in India's most dynamic Silicon Valley
-            </p>
-          </div>
+      {/* Interactive Map Section */}
+      <section className="section-padding-sm relative">
+        <div className="max-w-7xl mx-auto">
+          <div className={`glass-premium rounded-3xl p-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '1600ms' }}>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-cinematic text-white mb-6">
+                Navigate Bangalore's
+                <span className="text-gradient-cinematic bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent"> Innovation Map</span>
+              </h2>
+              <p className="text-xl text-white/80 font-luxury">
+                Find parks, tech hubs, cafes, and urban attractions in India's most dynamic Silicon Valley
+              </p>
+            </div>
 
-          <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-card p-6">
-            <div className="mb-4 flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-muted-foreground" />
-              <span className="text-sm text-muted-foreground">Explore Bangalore on Map</span>
-            </div>
-            <div className="flex gap-2">
-              <Input placeholder="Search for parks, cafes, tech hubs, malls, nature..." className="flex-1" />
-              <Button className="bg-amber-600 hover:bg-amber-700">Search</Button>
-            </div>
-            <div className="mt-4 h-64 rounded-xl bg-muted/50 flex items-center justify-center text-muted-foreground">
-              Interactive Map Placeholder
+            <div className="glass rounded-2xl p-2 shadow-luxury">
+              <GoogleMapEmbed
+                region="Bangalore"
+                embedUrl="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d248849.84916296526!2d77.49085452148437!3d12.953945613811665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1756863984310!5m2!1sen!2sin"
+                searchBounds={{ lat: 12.9716, lng: 77.5946, radius: 30000 }}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Living Mastery Section */}
-      <section className="bg-card py-16">
-        <div className="container">
-          <h2 className="mb-8 text-center text-2xl font-bold">Bangalore Living Mastery</h2>
-          
-          <div className="grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-                📅 Perfect Timing
-              </h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-lg bg-secondary/50 p-3">
-                  <div>
-                    <p className="font-medium">Peak Season</p>
-                    <p className="text-sm text-muted-foreground">Ideal weather for all outdoor activities</p>
-                  </div>
-                  <span className="rounded-full bg-amber-500/20 px-3 py-1 text-xs text-amber-400">Oct-Feb</span>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-secondary/50 p-3">
-                  <div>
-                    <p className="font-medium">Pleasant Summers</p>
-                    <p className="text-sm text-muted-foreground">Naturally comfortable, fewer tourists</p>
-                  </div>
-                  <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs text-cyan-400">Mar-May</span>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-secondary/50 p-3">
-                  <div>
-                    <p className="font-medium">Monsoon Magic</p>
-                    <p className="text-sm text-muted-foreground">Lush greenery, romantic weather</p>
-                  </div>
-                  <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs text-emerald-400">Jun-Sep</span>
+      {/* Living Guide Section */}
+      <section className="section-padding-xs relative">
+        <div className="max-w-6xl mx-auto">
+          <div className={`glass-hero rounded-3xl p-12 bg-gradient-to-br from-orange-600/30 to-amber-600/30 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '1800ms' }}>
+            <h2 className="text-4xl font-cinematic text-white mb-12 text-center">Bangalore Living Mastery</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              <div className="space-y-6">
+                <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
+                  <Calendar className="w-6 h-6 mr-3 text-orange-400" />
+                  Perfect Timing
+                </h3>
+                <div className="space-y-4">
+                  {[
+                    { period: "Peak Season", time: "October-February", desc: "Ideal weather for all outdoor activities" },
+                    { period: "Pleasant Season", time: "March-May", desc: "Warm but comfortable, fewer tourists" },
+                    { period: "Monsoon Magic", time: "June-September", desc: "Lush greenery, romantic weather" }
+                  ].map((item, index) => (
+                    <div key={index} className="glass rounded-xl p-4 hover-glow">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-semibold text-white">{item.period}</span>
+                        <Badge className="bg-orange-500/20 text-orange-300 border-orange-400/30">{item.time}</Badge>
+                      </div>
+                      <p className="text-white/70 text-sm font-luxury">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
 
-            <div>
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-                ⭐ Local Experiences
-              </h3>
-              <div className="space-y-3">
-                <div className="rounded-lg bg-secondary/50 p-3">
-                  <p className="font-medium">Sunrise Cycling</p>
-                  <p className="text-sm text-muted-foreground">Join weekend groups for hill-top breathtaking sunrises</p>
-                </div>
-                <div className="rounded-lg bg-secondary/50 p-3">
-                  <p className="font-medium">Street Food Adventures</p>
-                  <p className="text-sm text-muted-foreground">Taste VV Puram's legendary street food culture</p>
-                </div>
-                <div className="rounded-lg bg-secondary/50 p-3">
-                  <p className="font-medium">Craft Beer Culture</p>
-                  <p className="text-sm text-muted-foreground">Experience India's craft beer capital's best breweries</p>
+              <div className="space-y-6">
+                <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
+                  <Star className="w-6 h-6 mr-3 text-amber-400" />
+                  Local Experiences
+                </h3>
+                <div className="space-y-4">
+                  {[
+                    { tip: "Sunrise Cycling", desc: "Join weekend groups to Nandi Hills for breathtaking sunrises" },
+                    { tip: "Food Street Adventures", desc: "Explore VV Puram's legendary street food culture" },
+                    { tip: "Craft Beer Culture", desc: "Experience India's craft beer capital with local breweries" }
+                  ].map((item, index) => (
+                    <div key={index} className="glass rounded-xl p-4 hover-glow">
+                      <div className="font-semibold text-white mb-2">{item.tip}</div>
+                      <p className="text-white/70 text-sm font-luxury">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </Layout>
+    </div>
   );
 };
 
