@@ -1,25 +1,28 @@
+
 import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-// Resets scroll position to the top on every route change across the app
 export const ScrollToTop = () => {
   const { pathname, search } = useLocation();
 
-  // Disable browser's automatic scroll restoration for SPA navigation
   useEffect(() => {
     if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
   }, []);
 
-  // Use useLayoutEffect for synchronous scroll before paint
   useLayoutEffect(() => {
-    // Immediate scroll
-    window.scrollTo(0, 0);
+    // Disable smooth scroll temporarily for instant reset
+    document.documentElement.style.scrollBehavior = "auto";
     
-    // Also scroll after a frame to handle any async content
+    // Force scroll to top
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+
+    // Re-enable smooth scroll after a frame
     requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+      document.documentElement.style.scrollBehavior = "";
     });
   }, [pathname, search]);
 
