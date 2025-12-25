@@ -6,14 +6,20 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-interface DestinationCardProps {
+type CulturalHighlight = string | {
+  name: string;
+  description: string;
+  category: "people" | "livelihood" | "culture" | "tradition" | "lifestyle" | "art" | "festival";
+};
+
+export interface DestinationCardProps {
   name: string;
   country: string;
   image: string;
   emotionalMatch: string;
   matchPercentage: number;
   description: string;
-  culturalHighlights: string[];
+  culturalHighlights: CulturalHighlight[];
   safetyLevel: "high" | "medium" | "low";
   bestTime: string;
   priceRange: "$" | "$$" | "$$$";
